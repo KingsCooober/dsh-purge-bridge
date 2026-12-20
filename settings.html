@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSH 破甲引擎</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0;
+    padding: 12px 14px;
+    font: 13px/1.55 -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--text-primary, #1d1d1f);
+    background: transparent;
+  }
+  .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .status { font-weight: 600; }
+  .ok { color: var(--success, #17a34a); }
+  .bad { color: var(--danger, #dc2626); }
+  .muted { color: var(--text-secondary, #6b7280); font-size: 12px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  button {
+    font: inherit;
+    padding: 4px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border, #d0d0d5);
+    background: var(--button-background, #fff);
+    color: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: var(--button-hover, #f5f5f7); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.primary { background: var(--accent, #0a84ff); border-color: transparent; color: #fff; }
+  button.primary:hover { filter: brightness(1.06); }
+  .group { margin-top: 10px; }
+  .gname { font-weight: 600; font-size: 12px; color: var(--text-secondary, #6b7280); margin-bottom: 3px; }
+  label.item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 0 2px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  label.item:hover { background: var(--button-hover, #f5f5f7); }
+  label.item input { margin: 0; flex: none; }
+  #detail { margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
+</style>
+
+<div class="head">
+  <span class="status" id="status">读取中…</span>
+  <span class="muted" id="count"></span>
+</div>
+
+<div class="toolbar">
+  <button id="all">全选</button>
+  <button id="none">全不选</button>
+  <button id="primary" class="primary">保存并发布</button>
+  <button id="reload">重新检测</button>
+</div>
+
+<div id="list"></div>
+<div class="muted" id="detail"></div>
+
+<script src="models.js"></script>
+<script src="settings.js"></script>

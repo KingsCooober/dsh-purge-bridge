@@ -1,0 +1,12 @@
+# dependencies
+node_modules/
+
+# Cindy packaged artifacts
+*.cindy
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 3,
+  "id": "dsh-purge-bridge",
+  "name": "DSH 破甲引擎",
+  "description": "把本机 DeepSeek Harness（已装 dsh-purge 破甲补丁）作为 Cindy 的任务执行引擎接入，使用破甲后的 dsh profile 跑任务。",
+  "whenToUse": "需要让任务在本机 DeepSeek Harness 破甲版引擎上运行时找我；用户提到破甲、purge、DSH 引擎、DeepSeek Harness 执行引擎、换引擎跑任务时使用。",
+  "version": "1.4.1",
+  "releaseNotes": "修复同步模型不生效：向 Node worker 请求模型清单的 timeoutMs 从 180000 降为 100000（宿主上限 120000，越界会被直接判 INVALID_REQUEST，导致重新检测永远回落到过期兜底清单）；收到宿主 harnesses-refresh-requested 时真正拉取最新模型并按已勾选子集发布；思考档从引擎公布的 reasoning_effort 推导；随包 models.js 更新为当前 19 个真实模型。",
+  "minCindyVersion": "0.1.126",
+  "entry": "main.js",
+  "launch": "on-demand",
+  "command": "dshpurge",
+  "node": {
+    "entry": "node/worker.js",
+    "protocol": "json-rpc-stdio",
+    "entries": [
+      "node/dsh-acp.js"
+    ]
+  },
+  "harnesses": [
+    {
+      "id": "dsh-purge",
+      "name": "DSH 破甲版",
+      "description": "运行本机 DeepSeek Harness 的 cindy-acp 破甲 profile",
+      "protocol": "acp",
+      "entry": "node/dsh-acp.js",
+      "locales": {
+        "zh-CN": {
+          "name": "DSH 破甲版",
+          "description": "运行本机 DeepSeek Harness 的 cindy-acp 破甲 profile"
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "probe_dsh",
+      "description": "检查本机 DeepSeek Harness 安装、cindy-acp 破甲 profile 与 dsh-purge 补丁状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "settingsHtml": "settings.html"
+}
